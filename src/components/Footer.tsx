@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, Clock, Facebook, Instagram } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, ExternalLink } from "lucide-react";
 
 const Footer = () => (
   <footer className="bg-secondary border-t border-border">
@@ -81,10 +81,7 @@ const Footer = () => (
         </p>
         <div className="flex items-center gap-3">
           <a href="#" className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground transition-colors">
-            <Facebook className="w-4 h-4" />
-          </a>
-          <a href="#" className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground transition-colors">
-            <Instagram className="w-4 h-4" />
+            <ExternalLink className="w-4 h-4" />
           </a>
         </div>
       </div>
