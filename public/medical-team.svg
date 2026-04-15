@@ -1,0 +1,123 @@
+<svg viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define gradients -->
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f172a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1e3a5f;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#06d6a0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00b896;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="pulseGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#38bdf8;stop-opacity:0.4" />
+      <stop offset="100%" style="stop-color:#38bdf8;stop-opacity:0" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1200" height="600" fill="url(#bgGrad)"/>
+  
+  <!-- Ambient light -->
+  <circle cx="600" cy="100" r="300" fill="url(#pulseGrad)"/>
+  
+  <!-- Doctor figure -->
+  <g transform="translate(250, 100)">
+    <!-- Head -->
+    <circle cx="40" cy="40" r="25" fill="#c9a961" stroke="url(#accentGrad)" stroke-width="2"/>
+    
+    <!-- Hair -->
+    <ellipse cx="40" cy="25" rx="26" ry="18" fill="#8b5a00"/>
+    
+    <!-- Stethoscope -->
+    <path d="M 70 60 Q 80 70 70 80" fill="none" stroke="url(#accentGrad)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 70 60 Q 80 50 70 40" fill="none" stroke="url(#accentGrad)" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="70" cy="50" r="3" fill="url(#accentGrad)"/>
+    
+    <!-- Lab coat -->
+    <path d="M 25 65 L 15 120 L 65 120 L 55 65 Z" fill="#f5f5f5" stroke="url(#accentGrad)" stroke-width="2"/>
+    <rect x="25" y="75" width="8" height="35" fill="url(#accentGrad)" opacity="0.6" rx="2"/>
+    <rect x="47" y="75" width="8" height="35" fill="url(#accentGrad)" opacity="0.6" rx="2"/>
+    
+    <!-- Arms -->
+    <line x1="25" y1="70" x2="10" y2="95" stroke="#c9a961" stroke-width="6" stroke-linecap="round"/>
+    <line x1="55" y1="70" x2="70" y2="95" stroke="#c9a961" stroke-width="6" stroke-linecap="round"/>
+    
+    <!-- Hands -->
+    <circle cx="10" cy="97" r="5" fill="#c9a961"/>
+    <circle cx="70" cy="97" r="5" fill="#c9a961"/>
+    
+    <!-- Legs -->
+    <line x1="30" y1="120" x2="28" y2="140" stroke="#2d3748" stroke-width="5" stroke-linecap="round"/>
+    <line x1="50" y1="120" x2="52" y2="140" stroke="#2d3748" stroke-width="5" stroke-linecap="round"/>
+    
+    <!-- Shoes -->
+    <ellipse cx="28" cy="143" rx="5" ry="3" fill="#1a202c"/>
+    <ellipse cx="52" cy="143" rx="5" ry="3" fill="#1a202c"/>
+  </g>
+  
+  <!-- Nurse figure -->
+  <g transform="translate(900, 120)">
+    <!-- Head -->
+    <circle cx="40" cy="40" r="25" fill="#e4c4a0" stroke="url(#accentGrad)" stroke-width="2"/>
+    
+    <!-- Hair -->
+    <path d="M 15 35 Q 15 15 40 12 Q 65 15 65 35" fill="#d4a574"/>
+    
+    <!-- Nurse cap -->
+    <ellipse cx="40" cy="10" rx="18" ry="8" fill="url(#accentGrad)" opacity="0.3" stroke="url(#accentGrad)" stroke-width="1.5"/>
+    <path d="M 25 15 Q 40 20 55 15" fill="none" stroke="url(#accentGrad)" stroke-width="2"/>
+    
+    <!-- Uniform -->
+    <path d="M 25 65 L 20 130 L 60 130 L 55 65 Z" fill="#38bdf8" stroke="url(#accentGrad)" stroke-width="2"/>
+    
+    <!-- Apron -->
+    <rect x="30" y="75" width="20" height="50" fill="url(#accentGrad)" opacity="0.2" stroke="url(#accentGrad)" stroke-width="1.5" rx="2"/>
+    
+    <!-- Arms -->
+    <line x1="25" y1="70" x2="5" y2="100" stroke="#e4c4a0" stroke-width="6" stroke-linecap="round"/>
+    <line x1="55" y1="70" x2="75" y2="100" stroke="#e4c4a0" stroke-width="6" stroke-linecap="round"/>
+    
+    <!-- Hands -->
+    <circle cx="5" cy="102" r="5" fill="#e4c4a0"/>
+    <circle cx="75" cy="102" r="5" fill="#e4c4a0"/>
+    
+    <!-- Legs -->
+    <line x1="30" y1="130" x2="28" y2="150" stroke="#2d3748" stroke-width="5" stroke-linecap="round"/>
+    <line x1="50" y1="130" x2="52" y2="150" stroke="#2d3748" stroke-width="5" stroke-linecap="round"/>
+    
+    <!-- Shoes -->
+    <ellipse cx="28" cy="153" rx="5" ry="3" fill="#1a202c"/>
+    <ellipse cx="52" cy="153" rx="5" ry="3" fill="#1a202c"/>
+  </g>
+  
+  <!-- Medical elements -->
+  <g opacity="0.7">
+    <!-- Heart icon upper left -->
+    <path d="M 150 200 Q 150 180 165 180 Q 180 180 180 195 Q 180 180 195 180 Q 210 180 210 200 Q 210 230 180 250 Q 150 230 150 200" 
+          fill="none" stroke="url(#accentGrad)" stroke-width="2.5"/>
+    
+    <!-- Pill icon upper right -->
+    <ellipse cx="1050" cy="200" rx="15" ry="8" fill="url(#accentGrad)" opacity="0.4" stroke="url(#accentGrad)" stroke-width="2"/>
+    <line x1="1050" y1="192" x2="1050" y2="208" stroke="url(#accentGrad)" stroke-width="2"/>
+    
+    <!-- DNA helix spiral lower left -->
+    <path d="M 120 450 Q 140 445 150 465 Q 160 485 140 490 Q 120 495 110 475" 
+          fill="none" stroke="url(#accentGrad)" stroke-width="2.5" opacity="0.6"/>
+    <path d="M 130 450 Q 150 455 160 475 Q 170 495 150 500 Q 130 505 120 485" 
+          fill="none" stroke="url(#accentGrad)" stroke-width="2.5" opacity="0.5" stroke-dasharray="3,3"/>
+    
+    <!-- Chart icon lower right -->
+    <polyline points="1050,480 1060,450 1070,460 1080,420" 
+             fill="none" stroke="url(#accentGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  
+  <!-- Decorative circles -->
+  <g opacity="0.15">
+    <circle cx="100" cy="100" r="40" fill="none" stroke="url(#accentGrad)" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="50" fill="none" stroke="url(#accentGrad)" stroke-width="1"/>
+    
+    <circle cx="1100" cy="500" r="35" fill="none" stroke="url(#accentGrad)" stroke-width="1.5"/>
+    <circle cx="1100" cy="500" r="45" fill="none" stroke="url(#accentGrad)" stroke-width="1"/>
+  </g>
+</svg>

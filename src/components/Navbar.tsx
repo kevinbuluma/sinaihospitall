@@ -1,7 +1,8 @@
 import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Activity, Bot, CalendarDays, Menu, X, Phone, Stethoscope, Shield, Building, Info } from "lucide-react";
+import { Activity, Bot, CalendarDays, Menu, X, Phone, Stethoscope, Shield, Info, LogOut, User, Calendar } from "lucide-react";
 import { useState } from "react";
+import { useAuth } from "@/contexts/AuthContext";
 
 const navItems = [
   { path: "/", label: "Home", icon: Activity },
@@ -16,6 +17,8 @@ const navItems = [
 const Navbar = () => {
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const { patient, isAuthenticated, logout } = useAuth();
 
   return (
     <motion.nav
@@ -32,7 +35,11 @@ const Navbar = () => {
           </div>
           <div className="flex items-center gap-3">
             <span className="hidden sm:inline">🕐 Open 24/7</span>
-            <Link to="/dashboard" className="hover:underline">Patient Portal</Link>
+            {isAuthenticated ? (
+              <Link to="/profile" className="hover:underline">My Profile</Link>
+            ) : (
+              <Link to="/login" className="hover:underline">Patient Portal</Link>
+            )}
           </div>
         </div>
       </div>
@@ -40,15 +47,15 @@ const Navbar = () => {
       {/* Main nav */}
       <div className="glass">
         <div className="container mx-auto px-6 py-3 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-lg">+</span>
+          <Link to="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+            <div className="w-12 h-12 flex-shrink-0">
+              <img src="/sinai-logo.svg" alt="Sinai Hospital" className="w-full h-full" />
             </div>
             <div>
               <span className="font-display font-bold text-lg text-foreground block leading-tight">
                 Sinai <span className="text-primary">Hospital</span>
               </span>
-              <span className="text-[10px] text-muted-foreground leading-none">Ongata Rongai</span>
+              <span className="text-[10px] text-muted-foreground leading-none">Quality Healthcare 24/7</span>
             </div>
           </Link>
 
@@ -80,8 +87,72 @@ const Navbar = () => {
             })}
           </div>
 
-          {/* Emergency button */}
+          {/* Auth buttons / User menu */}
           <div className="hidden lg:flex items-center gap-3">
+            {isAuthenticated ? (
+              <div className="relative">
+                <button
+                  onClick={() => setUserMenuOpen(!userMenuOpen)}
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl glass hover:bg-secondary/50 transition-colors"
+                >
+                  <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center">
+                    <User className="w-4 h-4 text-primary" />
+                  </div>
+                  <span className="text-sm font-medium">{patient?.firstName}</span>
+                  <X className={`w-4 h-4 transition-transform ${userMenuOpen ? "rotate-45" : ""}`} />
+                </button>
+
+                {userMenuOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="absolute top-full right-0 mt-2 bg-background rounded-xl border border-border shadow-lg overflow-hidden w-48"
+                  >
+                    <Link
+                      to="/profile"
+                      onClick={() => setUserMenuOpen(false)}
+                      className="w-full flex items-center gap-2 px-4 py-3 text-sm hover:bg-secondary transition-colors"
+                    >
+                      <User className="w-4 h-4" />
+                      My Profile
+                    </Link>
+                    <Link
+                      to="/appointments"
+                      onClick={() => setUserMenuOpen(false)}
+                      className="w-full flex items-center gap-2 px-4 py-3 text-sm hover:bg-secondary transition-colors"
+                    >
+                      <Calendar className="w-4 h-4" />
+                      Appointments
+                    </Link>
+                    <button
+                      onClick={() => {
+                        logout();
+                        setUserMenuOpen(false);
+                      }}
+                      className="w-full text-left px-4 py-3 text-sm hover:bg-secondary transition-colors flex items-center gap-2 text-red-600"
+                    >
+                      <LogOut className="w-4 h-4" />
+                      Sign Out
+                    </button>
+                  </motion.div>
+                )}
+              </div>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  className="px-4 py-2 rounded-xl glass text-foreground hover:bg-secondary/50 transition-colors text-sm font-medium"
+                >
+                  Sign In
+                </Link>
+                <Link
+                  to="/signup"
+                  className="px-4 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity"
+                >
+                  Sign Up
+                </Link>
+              </>
+            )}
             <a
               href="tel:+254700123456"
               className="px-4 py-2 rounded-xl bg-destructive text-destructive-foreground text-sm font-semibold hover:opacity-90 transition-opacity"
@@ -122,6 +193,59 @@ const Navbar = () => {
               {item.label}
             </Link>
           ))}
+
+          {isAuthenticated && (
+            <>
+              <div className="my-3 border-t border-border" />
+              <Link
+                to="/profile"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-primary"
+              >
+                <User className="w-4 h-4" />
+                My Profile
+              </Link>
+              <Link
+                to="/appointments"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-muted-foreground hover:text-foreground"
+              >
+                <Calendar className="w-4 h-4" />
+                Appointments
+              </Link>
+              <button
+                onClick={() => {
+                  logout();
+                  setMobileOpen(false);
+                }}
+                className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-red-600"
+              >
+                <LogOut className="w-4 h-4" />
+                Sign Out
+              </button>
+            </>
+          )}
+
+          {!isAuthenticated && (
+            <>
+              <div className="my-3 border-t border-border" />
+              <Link
+                to="/login"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-muted-foreground hover:text-foreground"
+              >
+                Sign In
+              </Link>
+              <Link
+                to="/signup"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-primary"
+              >
+                Sign Up
+              </Link>
+            </>
+          )}
+
           <a
             href="tel:+254700123456"
             className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-destructive"

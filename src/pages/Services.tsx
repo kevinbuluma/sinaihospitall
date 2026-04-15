@@ -28,13 +28,23 @@ const services = [
 
 const Services = () => (
   <div className="min-h-screen pt-32 pb-12">
+    {/* Hero Section with Medical Equipment Image */}
+    <div className="relative -mx-6 mb-16 overflow-hidden rounded-b-3xl hidden sm:block">
+      <img 
+        src="/medical-equipment.svg" 
+        alt="Medical Equipment and Services" 
+        className="w-full h-auto object-cover max-h-80"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/40 rounded-b-3xl" />
+    </div>
+
     <div className="container mx-auto px-6">
       {/* Header */}
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-16">
-        <h1 className="font-display text-4xl md:text-5xl font-bold mb-4">
+        <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
           Our <span className="text-gradient">Medical Services</span>
         </h1>
-        <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
+        <p className="text-muted-foreground max-w-2xl mx-auto text-base sm:text-lg">
           We provide a full spectrum of healthcare services in the most flexible way. 
           We are open 24 hours so that your emergencies are also our priority.
         </p>

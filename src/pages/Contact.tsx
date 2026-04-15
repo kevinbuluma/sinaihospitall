@@ -27,17 +27,27 @@ const Contact = () => {
 
   return (
     <div className="min-h-screen pt-32 pb-12">
+      {/* Hero Section with Team Image */}
+      <div className="relative -mx-6 mb-16 overflow-hidden rounded-b-3xl hidden sm:block">
+        <img 
+          src="/medical-team.svg" 
+          alt="Our Medical Team" 
+          className="w-full h-auto object-cover max-h-80"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/40 rounded-b-3xl" />
+      </div>
+
       <div className="container mx-auto px-6">
         {/* Header */}
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-16">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-sm text-primary font-medium mb-4">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs sm:text-sm text-primary font-medium mb-4">
             <MessageCircle className="w-4 h-4" />
             Get In Touch
           </span>
-          <h1 className="font-display text-4xl md:text-5xl font-bold mb-4">
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
             <span className="text-gradient">Contact</span> Us
           </h1>
-          <p className="text-muted-foreground max-w-lg mx-auto text-lg">
+          <p className="text-muted-foreground max-w-lg mx-auto text-base sm:text-lg">
             Have questions? We're here to help. Reach out to us through any of the channels below.
           </p>
         </motion.div>
@@ -87,8 +97,9 @@ const Contact = () => {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-sm text-muted-foreground mb-1 block">Full Name *</label>
+                      <label htmlFor="fullName" className="text-sm text-muted-foreground mb-1 block">Full Name *</label>
                       <input
+                        id="fullName"
                         value={form.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
                         className="w-full bg-secondary rounded-xl px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none focus:ring-1 focus:ring-primary/50"
@@ -98,8 +109,9 @@ const Contact = () => {
                       />
                     </div>
                     <div>
-                      <label className="text-sm text-muted-foreground mb-1 block">Phone Number *</label>
+                      <label htmlFor="phoneNumber" className="text-sm text-muted-foreground mb-1 block">Phone Number *</label>
                       <input
+                        id="phoneNumber"
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
                         className="w-full bg-secondary rounded-xl px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none focus:ring-1 focus:ring-primary/50"
@@ -110,8 +122,9 @@ const Contact = () => {
                     </div>
                   </div>
                   <div>
-                    <label className="text-sm text-muted-foreground mb-1 block">Email</label>
+                    <label htmlFor="email" className="text-sm text-muted-foreground mb-1 block">Email</label>
                     <input
+                      id="email"
                       type="email"
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -121,8 +134,9 @@ const Contact = () => {
                     />
                   </div>
                   <div>
-                    <label className="text-sm text-muted-foreground mb-1 block">Subject</label>
+                    <label htmlFor="subject" className="text-sm text-muted-foreground mb-1 block">Subject</label>
                     <input
+                      id="subject"
                       value={form.subject}
                       onChange={(e) => setForm({ ...form, subject: e.target.value })}
                       className="w-full bg-secondary rounded-xl px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none focus:ring-1 focus:ring-primary/50"
@@ -131,8 +145,9 @@ const Contact = () => {
                     />
                   </div>
                   <div>
-                    <label className="text-sm text-muted-foreground mb-1 block">Message *</label>
+                    <label htmlFor="message" className="text-sm text-muted-foreground mb-1 block">Message *</label>
                     <textarea
+                      id="message"
                       value={form.message}
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
                       rows={4}

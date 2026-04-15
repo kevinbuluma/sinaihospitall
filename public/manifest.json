@@ -1,0 +1,63 @@
+{
+  "name": "Sinai Hospital",
+  "short_name": "Sinai",
+  "description": "Quality Healthcare 24/7 - Access your medical care anytime, anywhere, even offline",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0066ff",
+  "background_color": "#ffffff",
+  "screenshots": [
+    {
+      "src": "sinai-logo.svg",
+      "sizes": "540x720",
+      "form_factor": "narrow",
+      "type": "image/svg+xml"
+    }
+  ],
+  "icons": [
+    {
+      "src": "sinai-logo.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "sinai-logo.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "sinai-logo.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": ["medical", "health"],
+  "shortcuts": [
+    {
+      "name": "View Appointments",
+      "short_name": "Appointments",
+      "description": "View your medical appointments",
+      "url": "/appointments",
+      "icons": [{ "src": "sinai-logo.svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Book Appointment",
+      "short_name": "Book",
+      "description": "Book a new appointment",
+      "url": "/booking",
+      "icons": [{ "src": "sinai-logo.svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "My Profile",
+      "short_name": "Profile",
+      "description": "View your profile information",
+      "url": "/profile",
+      "icons": [{ "src": "sinai-logo.svg", "sizes": "192x192" }]
+    }
+  ]
+}

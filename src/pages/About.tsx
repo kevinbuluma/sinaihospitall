@@ -10,6 +10,16 @@ const values = [
 
 const About = () => (
   <div className="min-h-screen pt-32 pb-12">
+    {/* Hero Section with Image */}
+    <div className="relative -mx-6 mb-20 overflow-hidden rounded-b-3xl">
+      <img 
+        src="/hero-illustration.svg" 
+        alt="Sinai Hospital Facility" 
+        className="w-full h-auto object-cover max-h-96"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/40 rounded-b-3xl" />
+    </div>
+
     <div className="container mx-auto px-6">
       {/* Header */}
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-16">
@@ -17,7 +27,7 @@ const About = () => (
           <Building className="w-4 h-4" />
           About Sinai Hospital
         </span>
-        <h1 className="font-display text-4xl md:text-5xl font-bold mb-4">
+        <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
           Delivering <span className="text-gradient">Quality Healthcare</span>
         </h1>
         <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
@@ -26,9 +36,9 @@ const About = () => (
       </motion.div>
 
       {/* About content */}
-      <div className="grid md:grid-cols-2 gap-12 mb-20">
+      <div className="grid md:grid-cols-2 gap-8 lg:gap-12 mb-20">
         <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-          <h2 className="font-display text-2xl font-bold mb-4">Who We Are</h2>
+          <h2 className="font-display text-xl sm:text-2xl font-bold mb-4">Who We Are</h2>
           <div className="space-y-4 text-muted-foreground leading-relaxed">
             <p>
               Sinai Hospital is a leading healthcare facility located along Magadi Road in Ongata Rongai, Kajiado County. 
