@@ -2,25 +2,26 @@ import { motion } from "framer-motion";
 import { CalendarDays, Clock, User, Activity, FileText, Bell } from "lucide-react";
 
 const appointments = [
-  { id: 1, doctor: "Dr. Sarah Chen", specialty: "Neurology", date: "Apr 18, 2026", time: "10:00 AM", status: "upcoming" },
-  { id: 2, doctor: "Dr. Emily Park", specialty: "Cardiology", date: "Apr 22, 2026", time: "14:30 PM", status: "upcoming" },
-  { id: 3, doctor: "Dr. James Miller", specialty: "Internal Medicine", date: "Mar 10, 2026", time: "09:00 AM", status: "completed" },
+  { id: 1, doctor: "Dr. Grace Wanjiku", specialty: "General Medicine", date: "Apr 18, 2026", time: "10:00 AM", status: "upcoming" },
+  { id: 2, doctor: "Dr. Faith Njeri", specialty: "Obstetrics & Gynecology", date: "Apr 22, 2026", time: "14:30 PM", status: "upcoming" },
+  { id: 3, doctor: "Dr. Peter Omondi", specialty: "Internal Medicine", date: "Mar 10, 2026", time: "09:00 AM", status: "completed" },
+  { id: 4, doctor: "Dr. Kevin Otieno", specialty: "Dental", date: "Feb 15, 2026", time: "11:00 AM", status: "completed" },
 ];
 
 const stats = [
-  { label: "Appointments", value: "12", icon: CalendarDays, change: "+2 this month" },
+  { label: "Appointments", value: "8", icon: CalendarDays, change: "+2 this month" },
   { label: "Active Reports", value: "3", icon: FileText, change: "1 pending" },
   { label: "Health Score", value: "92", icon: Activity, change: "+5 from last check" },
 ];
 
 const Dashboard = () => (
-  <div className="min-h-screen pt-24 pb-12">
+  <div className="min-h-screen pt-32 pb-12">
     <div className="container mx-auto px-6">
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="font-display text-3xl font-bold">Dashboard</h1>
-            <p className="text-muted-foreground">Welcome back, Alex</p>
+            <h1 className="font-display text-3xl font-bold">Patient Portal</h1>
+            <p className="text-muted-foreground">Welcome back — Sinai Hospital, Ongata Rongai</p>
           </div>
           <div className="flex items-center gap-3">
             <button className="w-10 h-10 rounded-xl glass flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors relative">
@@ -68,7 +69,7 @@ const Dashboard = () => (
           {appointments.map((apt) => (
             <div
               key={apt.id}
-              className="flex items-center justify-between p-4 rounded-xl bg-secondary/50 hover:bg-secondary transition-colors"
+              className="flex items-center justify-between p-4 rounded-xl bg-secondary/50 hover:bg-secondary transition-colors flex-wrap gap-3"
             >
               <div className="flex items-center gap-4">
                 <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
